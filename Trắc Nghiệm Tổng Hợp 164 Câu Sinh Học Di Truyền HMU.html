@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trắc Nghiệm Sinh Học Di Truyền HMU (164 Câu)</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --success-border: #86efac;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --danger-border: #fca5a5;
+      --warning: #b45309;
+      --warning-bg: #fffbeb;
+      --radius: 12px;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #1e293b;
+        --surface-alt: #162032;
+        --border: #334155;
+        --text: #f1f5f9;
+        --text-muted: #94a3b8;
+        --primary: #3b82f6;
+        --primary-hover: #60a5fa;
+        --primary-soft: rgba(59, 130, 246, 0.16);
+        --success: #4ade80;
+        --success-bg: rgba(22, 101, 52, 0.25);
+        --success-border: #22c55e;
+        --danger: #f87171;
+        --danger-bg: rgba(153, 27, 27, 0.25);
+        --danger-border: #ef4444;
+        --warning: #fbbf24;
+        --warning-bg: rgba(146, 64, 14, 0.25);
+        --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 84px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Header cố định gọn nhẹ */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 12px 16px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .app-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .badge-correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .badge-wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .badge-dist {
+      background: var(--primary-soft);
+      border-color: transparent;
+      color: var(--primary);
+    }
+
+    /* Thanh công cụ điều khiển */
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin: 14px auto;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toolbar-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 680px) {
+      .toolbar-row {
+        grid-template-columns: 1.4fr 1.2fr 1fr 1fr;
+      }
+    }
+
+    select, input[type="text"] {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    select:focus, input[type="text"]:focus {
+      border-color: var(--primary);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-success {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .filter-info {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Danh sách thẻ câu hỏi */
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 0 12px;
+    }
+
+    @media (min-width: 944px) {
+      .quiz-list, .toolbar-wrap {
+        padding: 0;
+      }
+    }
+
+    .toolbar-wrap {
+      padding: 0 12px;
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .q-num {
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+
+    .q-topic {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-weight: 500;
+    }
+
+    .star-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 1rem;
+      cursor: pointer;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+
+    .star-btn.active {
+      color: #f59e0b;
+      border-color: #f59e0b;
+      background: var(--warning-bg);
+    }
+
+    .q-text {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      white-space: pre-line;
+      color: var(--text);
+    }
+
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.94rem;
+      line-height: 1.45;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .opt-letter {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+
+    /* Trạng thái lựa chọn */
+    .opt-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .opt-btn.selected .opt-letter {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .opt-btn.correct {
+      border-color: var(--success-border);
+      background: var(--success-bg);
+      color: var(--text);
+    }
+
+    .opt-btn.correct .opt-letter {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .opt-btn.wrong {
+      border-color: var(--danger-border);
+      background: var(--danger-bg);
+      color: var(--text);
+    }
+
+    .opt-btn.wrong .opt-letter {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    /* Thanh nộp bài nổi ở chế độ Thi thử */
+    .exam-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08);
+      display: none;
+      z-index: 60;
+    }
+
+    .exam-footer.visible {
+      display: block;
+    }
+
+    .exam-footer-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    /* Thông báo Toast */
+    .toast {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header thống kê tiến độ và phân bố đáp án -->
+  <header class="header">
+    <div class="container">
+      <div class="header-top">
+        <div class="app-title">🧬 Trắc Nghiệm Sinh Học Di Truyền HMU (164 Câu)</div>
+        <div class="stats-bar">
+          <span class="badge" id="stat-progress">Đã làm: 0/164</span>
+          <span class="badge badge-correct" id="stat-correct">Đúng: 0</span>
+          <span class="badge badge-wrong" id="stat-wrong">Sai: 0</span>
+          <span class="badge badge-dist" id="stat-dist" title="Tỉ lệ phân bố đáp án đúng A - B - C - D">A:41 | B:41 | C:41 | D:41</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Thanh công cụ lọc, tìm kiếm, chế độ thi và chia sẻ -->
+  <div class="container toolbar-wrap">
+    <section class="toolbar">
+      <div class="toolbar-row">
+        <select id="filter-topic" aria-label="Chọn chuyên đề">
+          <option value="ALL">Tất cả chuyên đề (164 câu)</option>
+          <option value="CĐ1: Tế bào & Màng">CĐ1: Tế bào & Màng (Câu 1–52)</option>
+          <option value="CĐ2: Bộ gen & Phân tử">CĐ2: Bộ gen & Phân tử (Câu 53–77)</option>
+          <option value="CĐ3: Kỹ thuật & Tế bào gốc">CĐ3: Kỹ thuật & Tế bào gốc (Câu 78–93)</option>
+          <option value="CĐ4: Bệnh học NST">CĐ4: Bệnh học NST (Câu 94–113)</option>
+          <option value="CĐ5: Đơn gen & Chuyển hóa">CĐ5: Đơn gen & Chuyển hóa (Câu 114–133)</option>
+          <option value="CĐ6: Nhóm máu & Đa nhân tố">CĐ6: Nhóm máu & Đa nhân tố (Câu 134–148)</option>
+          <option value="CĐ7: Ung thư, Quần thể & Tư vấn">CĐ7: Ung thư, Quần thể & Tư vấn (Câu 149–164)</option>
+        </select>
+
+        <input type="text" id="search-input" placeholder="Tìm số câu (vd: 45) hoặc từ khóa..." aria-label="Tìm kiếm câu hỏi" />
+
+        <select id="mode-select" aria-label="Chế độ làm bài">
+          <option value="practice">Chế độ: Luyện tập (Chấm ngay)</option>
+          <option value="exam">Chế độ: Thi thử (Nộp bài chấm)</option>
+        </select>
+
+        <select id="filter-status" aria-label="Lọc trạng thái">
+          <option value="all">Hiển thị: Tất cả câu</option>
+          <option value="unanswered">Chưa làm</option>
+          <option value="wrong">Làm sai</option>
+          <option value="starred">Đánh dấu ★</option>
+        </select>
+      </div>
+
+      <div class="btn-group">
+        <span class="filter-info" id="visible-count">Đang hiển thị 164 / 164 câu hỏi</span>
+        <div class="btn-actions">
+          <button type="button" class="btn" id="btn-reshuffle">↻ Trộn lại đáp án</button>
+          <button type="button" class="btn" id="btn-reset">Làm lại</button>
+          <button type="button" class="btn btn-primary" id="btn-share">📋 Sao chép đề</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Danh sách câu hỏi -->
+  <main class="container">
+    <div id="quiz-list" class="quiz-list"></div>
+  </main>
+
+  <!-- Thanh nộp bài dành cho chế độ Thi thử -->
+  <div class="exam-footer" id="exam-footer">
+    <div class="exam-footer-inner">
+      <span style="font-size: 0.9rem; font-weight: 600;" id="exam-status-text">Chế độ thi thử: Đã chọn 0/164 câu</span>
+      <button type="button" class="btn btn-success" id="btn-submit-exam">Nộp bài & Chấm điểm</button>
+    </div>
+  </div>
+
+  <!-- Thông báo Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- DỮ LIỆU ĐẦY ĐỦ 164 CÂU LƯU TRONG TEXTAREA HIDDEN ĐỂ TRÁNH MỌI LỖI CÚ PHÁP -->
+  <textarea id="db" hidden>1|CĐ1: Tế bào & Màng|Trong màng bào tương vi khuẩn có cấu trúc nào?|Mesosome|Ribosome|Nhiễm sắc thể|Plasmid
+2|CĐ1: Tế bào & Màng|Trong vùng nhân của vi khuẩn có chứa thành phần nào?|Nhiễm sắc thể|Plasmid|Ribosome|Mesosome
+3|CĐ1: Tế bào & Màng|Phát biểu nào sau đây KHÔNG đúng về vi khuẩn?|Dạng sống chưa có cấu tạo tế bào|Vi khuẩn có tế bào nhân sơ|Vi khuẩn sinh sản vô tính|Vi khuẩn có khả năng chuyển gen ngang
+4|CĐ1: Tế bào & Màng|Đặc điểm của tế bào nhân sơ là:|Bào quan chỉ mới có Ribosome|Có màng nhân bao bọc rõ rệt|Chứa các bào quan ti thể, lục lạp|ADN liên kết với protein histon
+5|CĐ1: Tế bào & Màng|Cấu trúc của Plasmid ở vi khuẩn là:|Phân tử ADN dạng vòng nằm ở tế bào chất|Phân tử ARN dạng vòng ở tế bào chất|Phân tử ADN dạng thẳng nằm trong nhân|Phân tử ARN dạng thẳng nằm trong nhân
+6|CĐ1: Tế bào & Màng|Plasmid là gì?|Một phân tử ADN có khả năng tự nhân đôi độc lập|Một bào quan có màng bao bọc trong tế bào chất|Một cấu trúc di truyền nằm trong ti thể và lạp thể|Một chuỗi ARN tham gia trực tiếp tổng hợp protein
+7|CĐ1: Tế bào & Màng|Điều nào sau đây KHÔNG đúng với plasmid?|Có trong nhân của tế bào|Được sử dụng làm vector trong kỹ thuật chuyển gen|Có khả năng tự nhân đôi độc lập với hệ gen tế bào|Là phân tử ADN kích thước nhỏ, dạng mạch vòng
+8|CĐ1: Tế bào & Màng|Thành phần hóa học chính của vách tế bào vi khuẩn là:|Peptidoglycan|Xenlulozơ|Kitin|Lignin
+9|CĐ1: Tế bào & Màng|Người ta chia vi khuẩn thành hai loại Gram (-) và Gram (+) dựa vào yếu tố nào sau đây?|Cấu trúc thành phần hóa học của thành tế bào|Cấu trúc và kích thước của phân tử Plasmid|Số lượng nhiễm sắc thể trong vùng nhân|Cấu trúc của phân tử ADN trong vùng nhân
+10|CĐ1: Tế bào & Màng|Kích thước nhỏ mang lại nhiều lợi thế cho vi khuẩn, NGOẠI TRỪ:|Tránh được sự tiêu diệt của kẻ thù vì khó phát hiện|Trao đổi chất qua màng sinh chất diễn ra nhanh|Tế bào sinh trưởng và phân chia với tốc độ nhanh|Sự khuếch tán các chất trong tế bào diễn ra nhanh
+11|CĐ1: Tế bào & Màng|Nhận định nào sau đây đúng với tế bào vi khuẩn?|Vật chất di truyền là ADN không kết hợp với protein histon|Vùng nhân được bao bọc bởi lớp màng nhân kép hoàn chỉnh|Trong nhân có chứa nhiều phân tử ADN dạng mạch thẳng|Tế bào chất chứa đầy đủ các bào quan có màng bao bọc
+12|CĐ1: Tế bào & Màng|Cấu trúc nào sau đây KHÔNG có ở cấu tạo của tế bào vi khuẩn?|Lưới nội chất|Màng sinh chất|Vỏ nhầy|Lông, roi
+13|CĐ1: Tế bào & Màng|Thành phần hóa học của Ribosome gồm:|ARN và Protein|ADN và Protein|ARN và Lipit|ADN và Lipit
+14|CĐ1: Tế bào & Màng|Các Ribosome được quan sát thấy trong các tế bào có chức năng gì?|Tổng hợp Protein|Tổng hợp Lipit|Phân hủy tế bào|Chuyển hóa năng lượng
+15|CĐ1: Tế bào & Màng|Trong tế bào, bào quan có kích thước nhỏ nhất và không có màng bao bọc là:|Ribosome|Ti thể|Lục lạp|Lysosome
+16|CĐ1: Tế bào & Màng|Điểm khác nhau giữa Ribosome tế bào nhân sơ và tế bào nhân thực là:|Tế bào nhân sơ có ribosome tự do, tế bào nhân thực đa số ở dạng liên kết|Tế bào nhân sơ không có ribosome, còn tế bào nhân thực có ribosome|Ribosome ở tế bào nhân sơ có kích thước lớn hơn tế bào nhân thực|Ribosome của tế bào nhân thực chỉ tồn tại ở bên trong nhân tế bào
+17|CĐ1: Tế bào & Màng|Vận chuyển nội bào, tổng hợp Protein và Lipit là chức năng của bào quan nào?|Lưới nội chất|Ribosome|Ti thể|Lục lạp
+18|CĐ1: Tế bào & Màng|Trên màng lưới nội chất trơn có nhiều thành phần nào?|Các loại enzyme|Hạt ribosome|Sợi nhiễm sắc|Protein histon
+19|CĐ1: Tế bào & Màng|Mạng lưới nội chất trơn phát triển mạnh nhất trong loại tế bào nào?|Tế bào gan|Tế bào thần kinh|Tế bào cơ vân|Tế bào biểu bì da
+20|CĐ1: Tế bào & Màng|Tỉ lệ Cholesterol trong màng lưới nội chất hạt và lưới nội chất trơn lần lượt là bao nhiêu?|Lưới nội chất hạt chiếm 6%, lưới nội chất trơn chiếm 10%|Lưới nội chất hạt chiếm 10%, lưới nội chất trơn chiếm 6%|Lưới nội chất hạt chiếm 15%, lưới nội chất trơn chiếm 25%|Lưới nội chất hạt chiếm 25%, lưới nội chất trơn chiếm 30%
+21|CĐ1: Tế bào & Màng|Bộ máy Golgi có chức năng chính là:|Gắn thêm đường vào Protein và bao gói các sản phẩm của tế bào|Tổng hợp phân tử ADN và điều hòa quá trình phiên mã trong nhân|Phân giải các bào quan già cỗi và tiêu hóa nội bào nhờ enzyme|Tạo năng lượng ATP thông qua chuỗi chuyền điện tử hô hấp
+22|CĐ1: Tế bào & Màng|Cấu trúc nào sau đây KHÔNG có trong nhân tế bào?|Bộ máy Golgi|Dịch nhân|Nhân con|Chất nhiễm sắc
+23|CĐ1: Tế bào & Màng|Lysosome có chức năng gì trong tế bào?|Phân hủy bào quan già hoặc tế bào bị tổn thương không phục hồi|Tổng hợp các chuỗi polypeptid và biến đổi cấu trúc protein|Lưu trữ và truyền đạt thông tin di truyền qua các thế hệ|Chuyển hóa năng lượng ánh sáng thành năng lượng hóa học ATP
+24|CĐ1: Tế bào & Màng|Tế bào nào của động vật có nhiều bào quan Lysosome nhất?|Tế bào bạch cầu|Tế bào thần kinh|Tế bào hồng cầu|Tế bào cơ tim
+25|CĐ1: Tế bào & Màng|Bào quan chứa enzyme Catalase phân giải H2O2 là:|Peroxisome|Lysosome|Ribosome|Trung thể
+26|CĐ1: Tế bào & Màng|Dựa vào đâu để phân biệt tế bào thực vật và động vật?|Có thành phần xenlulozơ và lạp thể hay không|Có bào quan ribosome hay không|Có bào quan ti thể hay không|Có cấu trúc màng nhân hay không
+27|CĐ1: Tế bào & Màng|Grana và Stroma là cấu trúc thuộc bào quan nào?|Lục lạp|Ti thể|Ribosome|Trung thể
+28|CĐ1: Tế bào & Màng|Các loại bào quan nhỏ được tìm thấy bên trong lạp thể và ti thể là:|Ribosome|Lysosome|Peroxisome|Trung thể
+29|CĐ1: Tế bào & Màng|Ở tế bào động vật, số lượng trung tử có trong bào quan trung thể là:|2 trung tử|3 trung tử|4 trung tử|1 trung tử
+30|CĐ1: Tế bào & Màng|Đặc điểm nào giúp phân biệt cơ bản tế bào nhân sơ và tế bào nhân thực?|Có hoặc không có màng nhân|Có hoặc không có ribosome|Có hoặc không có phân tử ADN|Có hoặc không có thành tế bào
+31|CĐ1: Tế bào & Màng|Nhận định nào sau đây đúng về nơi diễn ra phiên mã và dịch mã ở tế bào nhân thực?|Trong nhân tổng hợp ARN, trong tế bào chất tổng hợp Protein|Trong nhân tổng hợp Protein, trong tế bào chất tổng hợp ARN|Cả hai quá trình đều diễn ra hoàn toàn ở trong nhân tế bào|Cả hai quá trình đều diễn ra hoàn toàn ở trong tế bào chất
+32|CĐ1: Tế bào & Màng|Thành phần chính cấu tạo nên màng tế bào gồm:|Phospholipid, Cholesterol, Protein và Carbohydrate|Phospholipid, Triglycerid, Axit nucleic và Tinh bột|Cholesterol, Axit amin tự do, Xenlulozơ và Vitamin|Glycolipid, Peptidoglycan, Histon và Ribonucleotid
+33|CĐ1: Tế bào & Màng|Tỉ lệ Protein/Lipid (P/L) của màng tế bào xấp xỉ bằng bao nhiêu?|Xấp xỉ bằng 1|Xấp xỉ bằng 0,2|Xấp xỉ bằng 3|Xấp xỉ bằng 5
+34|CĐ1: Tế bào & Màng|Chức năng và ý nghĩa của lớp Phospholipid màng tế bào là gì?|Tạo khung nền cơ bản của màng, tạo tính lỏng và hàng rào thấm chọn lọc|Quyết định toàn bộ tính đặc hiệu kháng nguyên và nhận diện tế bào|Trực tiếp vận chuyển chủ động các ion ngược chiều gradient nồng độ|Cố định cứng nhắc các phân tử protein xuyên màng tại một vị trí
+35|CĐ1: Tế bào & Màng|Thứ tự hàm lượng 4 loại Phospholipid chính trong màng sinh chất từ cao đến thấp là:|Phosphatidylcholin → Sphingomyelin → Phosphatidylethanolamin → Phosphatidylserin|Sphingomyelin → Phosphatidylcholin → Phosphatidylserin → Phosphatidylethanolamin|Phosphatidylethanolamin → Phosphatidylcholin → Sphingomyelin → Phosphatidylserin|Phosphatidylserin → Phosphatidylethanolamin → Sphingomyelin → Phosphatidylcholin
+36|CĐ1: Tế bào & Màng|Cholesterol có ở màng sinh chất của loại tế bào nào?|Tế bào động vật|Tế bào thực vật|Tế bào vi khuẩn|Tế bào nấm men
+37|CĐ1: Tế bào & Màng|Đặc điểm của protein xuyên màng là:|Xuyên màng 1 hoặc nhiều lần, di chuyển được, đầu -COOH hướng vào tế bào chất|Chỉ xuyên màng duy nhất 1 lần, cố định và đầu -COOH hướng vào tế bào chất|Xuyên màng 1 hoặc nhiều lần, di chuyển được, đầu -COOH hướng ra ngoài môi trường|Chỉ xuyên màng duy nhất 1 lần, cố định và đầu -COOH hướng ra ngoài môi trường
+38|CĐ1: Tế bào & Màng|Cách sắp xếp và chức năng của Carbohydrate trên màng tế bào là gì?|Gắn vào protein và lipid mặt ngoài tạo lớp áo glycocalyx bảo vệ, nhận diện|Nằm hoàn toàn ở mặt trong màng sinh chất để liên kết với khung xương tế bào|Xen kẽ giữa hai lớp đuôi kỵ nước của phospholipid để làm tăng độ cứng màng|Tạo thành các kênh dẫn ion chuyên biệt xuyên suốt bề dày lớp lipid kép
+39|CĐ1: Tế bào & Màng|Chức năng chung của màng tế bào là:|Bao gồm toàn bộ các chức năng bảo vệ, truyền tín hiệu và vận chuyển chất|Chỉ thực hiện chức năng bảo vệ cơ học và ngăn cách hoàn toàn tế bào|Chỉ thực hiện chức năng tiếp nhận tín hiệu hóa học từ môi trường ngoài|Chỉ cho phép các phân tử nước đi qua mà ngăn cản mọi chất hòa tan
+40|CĐ1: Tế bào & Màng|Vật chất được trao đổi qua màng tế bào ở dạng nào?|Hòa tan trong dung môi|Dạng hạt kích thước lớn|Dạng tinh thể rắn|Dạng bọt khí tự do
+41|CĐ1: Tế bào & Màng|Đặc điểm của vận chuyển thụ động theo cơ chế khuếch tán đơn thuần qua màng là:|Chất vận chuyển không biến đổi hóa học và đi xuôi chiều gradient nồng độ|Quá trình vận chuyển diễn ra hoàn toàn không phụ thuộc gradient nồng độ|Bắt buộc phải có sự tham gia của các protein mang đặc hiệu trên màng|Cần tiêu tốn năng lượng ATP để đẩy chất đi qua lớp kép phospholipid
+42|CĐ1: Tế bào & Màng|Chất nào sau đây vận chuyển qua màng tế bào chậm nhất?|Glycerol|O2|CO2|Urea
+43|CĐ1: Tế bào & Màng|Các con đường khuếch tán thụ động qua màng sinh chất gồm:|Qua lớp lipid kép, qua kênh protein và khuếch tán thuận hóa nhờ protein mang|Qua bơm ATPase, qua kênh protein và nhập bào nhờ biến dạng màng|Qua lớp lipid kép, xuất bào qua túi tiết và bơm đối vận chuyển ion|Qua protein mang tiêu tốn ATP, qua thực bào và ẩm bào qua màng
+44|CĐ1: Tế bào & Màng|Câu nào sau đây có nội dung đúng về năng lượng vận chuyển?|Sự vận chuyển chủ động trong tế bào cần cung cấp năng lượng ATP|Sự vận chuyển chủ động trong tế bào không cần cung cấp năng lượng|Vận chuyển thụ động trong tế bào luôn cần cung cấp năng lượng ATP|Cả vận chuyển chủ động và thụ động đều tiêu tốn năng lượng ATP
+45|CĐ1: Tế bào & Màng|Bơm Na+, K+-ATPase hoạt động theo nguyên tắc và hình thức vận chuyển nào?|Vận chuyển chủ động: bơm 3 Na+ đi ra ngoài, 2 K+ đi vào trong tế bào|Vận chuyển chủ động: bơm 2 Na+ đi ra ngoài, 3 K+ đi vào trong tế bào|Vận chuyển thụ động: đưa 3 Na+ đi vào trong, 2 K+ đi ra ngoài tế bào|Vận chuyển thụ động: đưa 2 Na+ đi vào trong, 3 K+ đi ra ngoài tế bào
+46|CĐ1: Tế bào & Màng|Đặc điểm của bơm Ca2+ trong hoạt động co duỗi cơ là gì?|Bơm Ca2+ từ bào tương vào lòng lưới nội chất làm giảm Ca2+ tự do giúp cơ duỗi|Bơm Ca2+ từ lòng lưới nội chất ra bào tương làm tăng Ca2+ tự do giúp cơ duỗi|Bơm Ca2+ từ bào tương ra dịch ngoại bào làm tăng trương lực co cứng sợi cơ|Bơm Ca2+ từ dịch ngoại bào vào bào tương để ức chế hoạt động của sợi actin
+47|CĐ1: Tế bào & Màng|Hình thức vận chuyển chất có sự biến dạng của màng sinh chất là:|Thực bào|Khuếch tán đơn thuần|Khuếch tán qua kênh|Vận chuyển tích cực nguyên phát
+48|CĐ1: Tế bào & Màng|Sự vận chuyển, trao đổi dinh dưỡng sau tiêu hóa qua tế bào niêm mạc ruột non ở người diễn ra theo cách nào?|Thụ động và chủ động|Chỉ vận chuyển thụ động|Chỉ vận chuyển chủ động|Không có sự vận chuyển
+49|CĐ1: Tế bào & Màng|Vì sao hồng cầu và các tế bào khác trong cơ thể người không bị vỡ?|Vì ở trong dung dịch đẳng trương|Vì ở trong dung dịch ưu trương|Vì ở trong dung dịch nhược trương|Vì có vách tế bào dày bảo vệ
+50|CĐ1: Tế bào & Màng|Khi cho tế bào hồng cầu vào nước cất, hiện tượng gì sẽ xảy ra?|Tế bào trương to và vỡ ra|Xảy ra hiện tượng co nguyên sinh|Tế bào mất nước và teo nhỏ lại|Tế bào giữ nguyên hình dạng ban đầu
+51|CĐ1: Tế bào & Màng|Cho tế bào động vật vào nước muối 10%, hiện tượng gì xảy ra?|Tế bào mất nước và teo lại|Tế bào hút nước và phồng lên|Tế bào trương to và vỡ ra|Tế bào không thay đổi thể tích
+52|CĐ1: Tế bào & Màng|Khi đưa tế bào thực vật vào môi trường ưu trương sau đó nhỏ thêm vài giọt nước cất thì xảy ra hiện tượng gì?|Phản co nguyên sinh|Co nguyên sinh|Vỡ màng tế bào|Teo bào tương
+53|CĐ2: Bộ gen & Phân tử|Khái niệm bộ gen của người là:|Bao gồm toàn bộ các đặc điểm về đơn vị di truyền trong bộ đơn bội, soma và giao tử|Chỉ là toàn bộ các gen mã hóa protein nằm trên 22 cặp nhiễm sắc thể thường|Chỉ là tổng số phân tử mRNA được phiên mã trong nhân của một tế bào soma|Chỉ là tập hợp các trình tự ADN lặp lại nhiều lần nằm ở vùng tâm động NST
+54|CĐ2: Bộ gen & Phân tử|Dự án bộ gen người (HGP) gồm các mục tiêu chính nào?|Dựng bản đồ di truyền, bản đồ hình thể và xác định trình tự 3 tỉ đôi base|Dựng bản đồ di truyền và dựng bản đồ hình thể của tất cả các loài linh trưởng|Dựng bản đồ di truyền và xác định cấu trúc không gian của toàn bộ protein|Dựng bản đồ hình thể và giải trình tự toàn bộ hệ gen của vi khuẩn đường ruột
+55|CĐ2: Bộ gen & Phân tử|Tùy mức độ có mặt ADN trong nhân mà các trình tự ADN gồm:|Trình tự duy nhất, trình tự lặp lại trung bình và trình tự lặp lại nhiều lần|Chỉ gồm các trình tự ADN duy nhất mã hóa cho toàn bộ các chuỗi polypeptid|Chỉ gồm các trình tự ADN lặp lại nhiều lần tập trung ở vùng đầu mút NST|Chỉ gồm các trình tự ADN lặp lại trung bình có khả năng phiên mã tạo rRNA
+56|CĐ2: Bộ gen & Phân tử|Trong phương pháp phân tích gen liên kết, để xác định vị trí gen quy định bệnh hay tính trạng chưa biết, người ta dựa vào:|Vị trí gen cột tiêu|Vị trí gen điều chỉnh|Cấu trúc phân tử mRNA|Trình tự đoạn intron
+57|CĐ2: Bộ gen & Phân tử|Bản đồ di truyền được xác định chủ yếu nhờ phương pháp nào?|Phương pháp phân tích gen liên kết|Phương pháp di truyền tế bào và phân tử|Phương pháp xác định liều lượng gen|Phương pháp lai phân tử tại chỗ
+58|CĐ2: Bộ gen & Phân tử|Bằng phương pháp lai tế bào sinh dưỡng khác loài, người ta xác định được vị trí gen mã hóa thymidin kinase ở người nằm trên NST nào?|NST 17|NST 1|NST 6|NST 10
+59|CĐ2: Bộ gen & Phân tử|Phương pháp xác định liều gen dùng để làm gì?|Xác định số lượng bản sao của một gen trong tế bào|Xác định số lượng phân tử mRNA trong tế bào chất|Xác định chính xác trình tự các nucleotid trên gen|Xác định tốc độ dịch mã tạo chuỗi polypeptid
+60|CĐ2: Bộ gen & Phân tử|Cấu trúc của một nucleosome điển hình gồm:|Đoạn ADN dài 146 cặp base quấn 1¾ vòng quanh lõi gồm 8 phân tử histon|Đoạn ADN dài 200 cặp base quấn 2½ vòng quanh lõi gồm 6 phân tử histon|Đoạn ADN dài 146 cặp base quấn 1¾ vòng quanh lõi gồm 4 phân tử histon|Đoạn ADN dài 100 cặp base quấn 1 vòng quanh lõi gồm 8 phân tử phi histon
+61|CĐ2: Bộ gen & Phân tử|Phân tử ADN tiếp xúc với khung xương của nhiễm sắc thể tạo thành cấu trúc như thế nào?|Tạo thành các quai sợi nhiễm sắc dài 10–90 kb neo vào khung protein phi histon|Tạo thành các hạt nucleosome đường kính 10 nm xếp nối tiếp dọc theo chiều dài|Tạo thành sợi siêu xoắn đường kính 30 nm nhờ sự liên kết của phân tử histon H1|Tạo thành cấu trúc xoắn kép trần trụi không liên kết với bất kỳ protein nào
+62|CĐ2: Bộ gen & Phân tử|Thí nghiệm của Griffith trên phế cầu khuẩn ở chuột đã chứng minh điều gì khi trộn chủng R sống với chủng S đã xử lý nhiệt?|Phát hiện hiện tượng biến nạp: chuột chết và phân lập được chủng S sống|Không xảy ra hiện tượng biến nạp: chuột sống khỏe mạnh và không có vi khuẩn|Chủng S chết nhiệt phục hồi nguyên vẹn thành chủng R sống gây viêm phổi|Chủng R sống tiêu diệt hoàn toàn độc lực của chủng S nên chuột sống sót
+63|CĐ2: Bộ gen & Phân tử|Trong thí nghiệm của Avery, MacLeod và McCarty chứng minh ADN là vật chất di truyền, hiện tượng biến nạp bị triệt tiêu hoàn toàn khi xử lý dịch chiết chủng S bằng enzyme nào?|Enzyme DNase|Enzyme RNase|Enzyme Protease|Enzyme Lipase
+64|CĐ2: Bộ gen & Phân tử|Thí nghiệm nhiễm thực khuẩn thể phage T2 vào vi khuẩn E. coli của Hershey và Chase chứng minh điều gì?|Vật chất di truyền đưa vào vi khuẩn là ADN đánh dấu P32, không phải protein|Vật chất di truyền đưa vào vi khuẩn là vỏ protein đánh dấu S35, không phải ADN|Cả phân tử ADN và vỏ protein của phage đều xâm nhập vào trong tế bào vi khuẩn|Phage T2 sử dụng phân tử ARN làm vật chất di truyền để nhân lên trong vi khuẩn
+65|CĐ2: Bộ gen & Phân tử|Trong tái bản ADN, enzyme tổng hợp đoạn mồi là gì?|Primase|ARN polymerase|ADN polymerase|Helicase
+66|CĐ2: Bộ gen & Phân tử|Mã kết thúc hay mã vô nghĩa có trình tự các nucleotid là:|UAA, UAG, UGA|GAG, UAG, AUG|UAA, UAG, AUG|UAA, UAG, GAU
+67|CĐ2: Bộ gen & Phân tử|Cấu trúc của mRNA tiền thân là:|Có cả exon và intron|Có RNA kết hợp protein|Chỉ có các đoạn intron|Chỉ có các đoạn exon
+68|CĐ2: Bộ gen & Phân tử|Đặc điểm của quá trình thuần thục hóa mRNA là gì?|Cắt bỏ intron, nối các exon, gắn mũ đầu 5' và gắn đuôi poly-A đầu 3'|Cắt bỏ các exon, nối các intron, gắn mũ đầu 5' và gắn đuôi poly-A đầu 3'|Cắt bỏ intron, nối các exon, gắn mũ đầu 3' và gắn đuôi poly-A đầu 5'|Giữ nguyên cả intron và exon, chỉ gắn thêm mũ đầu 5' và đuôi poly-A đầu 3'
+69|CĐ2: Bộ gen & Phân tử|Với gen trong nhân, mRNA tiền thân và mRNA thuần thục được tổng hợp và hình thành ở đâu?|Cả quá trình tổng hợp mRNA tiền thân và thuần thục hóa đều diễn ra trong nhân|Cả quá trình tổng hợp mRNA tiền thân và thuần thục hóa đều diễn ra ở tế bào chất|mRNA tiền thân tổng hợp ở tế bào chất, mRNA thuần thục hình thành trong nhân|mRNA tiền thân tổng hợp trong nhân, mRNA thuần thục hình thành ở tế bào chất
+70|CĐ2: Bộ gen & Phân tử|Việc điều chỉnh biểu hiện gen từ giai đoạn mRNA tiền thân sang mRNA thuần thục được thực hiện bởi yếu tố nào?|Yếu tố kiểm soát quá trình thuần thục hóa RNA|Yếu tố kiểm soát vận chuyển RNA qua màng nhân|Yếu tố kiểm soát giáng cấp mRNA ở tế bào chất|Yếu tố kiểm soát biến đổi và hoạt tính protein
+71|CĐ2: Bộ gen & Phân tử|Đột biến gen ở vùng mã hóa của một gen cấu trúc dẫn đến hậu quả trực tiếp nào?|Làm thay đổi trình tự axit amin hoặc ngừng sớm chuỗi, ảnh hưởng chất lượng protein|Chỉ làm tăng hoặc giảm tốc độ phiên mã mà không thay đổi cấu trúc protein|Làm mất hoàn toàn khả năng gắn của enzyme ARN polymerase vào vùng khởi động|Chỉ làm thay đổi số lượng bản sao protein mà giữ nguyên trình tự axit amin
+72|CĐ2: Bộ gen & Phân tử|Đột biến ở vùng nào của gen ảnh hưởng đến số lượng protein tổng hợp được?|Cả ba vùng điều hòa, vùng khởi động và vùng vận hành đều đúng|Chỉ xảy ra khi đột biến nằm ở vùng điều hòa của gen|Chỉ xảy ra khi đột biến nằm ở vùng khởi động promoter|Chỉ xảy ra khi đột biến nằm ở vùng vận hành operator
+73|CĐ2: Bộ gen & Phân tử|Khi nào đột biến thêm hoặc mất nucleotid KHÔNG gây dịch khung đọc?|Khi số nucleotid thêm hoặc mất là bội số nguyên của 3|Khi số nucleotid thêm hoặc mất là một số lẻ bất kỳ|Khi đột biến xảy ra ở bộ ba mở đầu của vùng mã hóa|Khi số nucleotid thêm hoặc mất bằng 1 hoặc 2 cặp base
+74|CĐ2: Bộ gen & Phân tử|Trong sửa chữa DNA bằng phương pháp cắt bỏ base ở sinh vật nhân sơ, enzyme DNA glycosylase có vai trò gì?|Nhận diện base hư hỏng và thủy phân liên kết N-glycosidic để giải phóng base lỗi|Tổng hợp đoạn DNA mới thay thế vào khoảng trống trên mạch khuôn đã bị cắt bỏ|Nối liền liên kết phosphodiester giữa đầu 3'-OH và đầu 5'-P của mạch DNA mới|Tháo xoắn chuỗi kép DNA và cắt đứt liên kết hydro tại vị trí có base biến đổi
+75|CĐ2: Bộ gen & Phân tử|Trong cơ chế cắt sửa nucleotid nhờ hệ thống uvrABC, hai enzyme nào hoàn thiện quá trình lấp đầy và nối mạch?|Enzyme DNA polymerase I và DNA ligase|Enzyme DNA polymerase II và DNA ligase|Enzyme DNA polymerase III và DNA ligase|Enzyme DNA polymerase và glycosylase
+76|CĐ2: Bộ gen & Phân tử|Đối với bệnh di truyền do gen đột biến trội nằm trên NST thường, nếu bố mẹ đều bình thường, bà con nội ngoại bình thường nhưng sinh một người con mắc bệnh thì giải thích hiện tượng này là do:|Đã phát sinh một đột biến mới làm xuất hiện bệnh|Bố hoặc mẹ mang gen bệnh nhưng bị át chế không biểu hiện|Gen đột biến xuất hiện ở trạng thái đồng hợp mới gây bệnh|Bố hoặc mẹ mang gen bệnh nhưng do đột biến mất đoạn NST
+77|CĐ2: Bộ gen & Phân tử|Đột biến phát sinh trong tự nhiên chủ yếu do nguyên nhân nào?|Sự sai sót trong sao chép nhiễm sắc thể và tái bản DNA|Sự phức tạp trong cấu tạo các bào quan ở tế bào chất|Mỗi nhiễm sắc thể chứa nhiều gen phân bố dọc chiều dài|Mỗi phân tử gen được cấu tạo từ nhiều đơn phân nucleotid
+78|CĐ3: Kỹ thuật & Tế bào gốc|Những loại mô, tế bào nào sau đây có thể dùng làm tiêu bản NST trực tiếp không qua nuôi cấy?|Tế bào tủy xương, tế bào tua rau|Tế bào máu ngoại vi, tế bào dịch ối|Tế bào tua rau, tế bào biểu bì da|Tế bào tủy xương, bạch cầu lympho máu
+79|CĐ3: Kỹ thuật & Tế bào gốc|Để nuôi cấy phát hiện NST, loại tế bào nào sau đây thường được sử dụng nhiều nhất để nghiên cứu NST người?|Tế bào bạch cầu lympho máu ngoại vi|Tế bào tủy xương chọc hút trực tiếp|Tế bào dịch ối nuôi cấy dài ngày|Tế bào sinh thiết từ mô da hoặc thận
+80|CĐ3: Kỹ thuật & Tế bào gốc|Dung dịch colchicin hoặc colcemid bổ sung vào tuýp nuôi cấy tế bào ở giờ thứ 70 trước khi thu hoạch tế bào có tác dụng gì?|Làm dừng phân bào ở kỳ giữa|Phá vỡ màng tế bào và màng nhân|Định hình cố định cấu trúc tế bào|Nhuộm màu đặc hiệu các băng NST
+81|CĐ3: Kỹ thuật & Tế bào gốc|Trình tự đúng của các bước làm tiêu bản NST người (1: Nuôi cấy; 2: Nhược trương phá màng; 3: Dừng phân bào bằng colchicin; 4: Dàn tiêu bản và nhuộm; 5: Định hình bằng Carnoy) là:|1 - 3 - 2 - 5 - 4|1 - 2 - 3 - 4 - 5|1 - 3 - 5 - 2 - 4|1 - 2 - 5 - 3 - 4
+82|CĐ3: Kỹ thuật & Tế bào gốc|Chọn đáp án SAI về kỹ thuật làm tiêu bản NST:|Tất cả các phương pháp nhuộm băng đều dùng phẩm nhuộm huỳnh quang|Phá vỡ màng tế bào bằng KCl 0,075M hoặc Natri citrat 1%|Kích thích tế bào phân chia bằng 2 giọt phytohemagglutinin|Dung dịch Carnoy định hình tế bào có tỉ lệ 3 methanol : 1 acid acetic
+83|CĐ3: Kỹ thuật & Tế bào gốc|Trình tự đúng của các bước tách chiết DNA là:|Phá vỡ màng tế bào → Loại bỏ protein tạp → Kết tủa DNA bằng ethanol lạnh → Hòa tan trong đệm TE|Loại bỏ protein tạp → Phá vỡ màng tế bào → Hòa tan trong đệm TE → Kết tủa DNA bằng ethanol lạnh|Kết tủa DNA bằng ethanol lạnh → Phá vỡ màng tế bào → Loại bỏ protein tạp → Hòa tan trong đệm TE|Phá vỡ màng tế bào → Kết tủa DNA bằng ethanol lạnh → Hòa tan trong đệm TE → Loại bỏ protein tạp
+84|CĐ3: Kỹ thuật & Tế bào gốc|Nội dung nào sau đây KHÔNG đúng trong điện di DNA trên gel agarose?|DNA tích điện dương, trong điện trường di chuyển sang cực âm|DNA nhuộm ethidium bromide được quan sát dưới ánh sáng tử ngoại|Khi chạy điện di DNA cần có DNA mẫu chuẩn để so sánh kích thước|Khi điện di phân tử DNA lớn hơn 500 đôi nucleotid dùng gel agarose
+85|CĐ3: Kỹ thuật & Tế bào gốc|Nhiệt độ của các giai đoạn trong chu kỳ phản ứng chuỗi polymerase (PCR) lần lượt là:|Biến tính 92–95 °C, lai ghép 50–52 °C, tổng hợp 70–72 °C|Biến tính 80–90 °C, lai ghép 50–52 °C, tổng hợp 70–72 °C|Biến tính 92–95 °C, lai ghép 72–75 °C, tổng hợp 50–52 °C|Biến tính 92–95 °C, lai ghép 32–35 °C, tổng hợp 72–75 °C
+86|CĐ3: Kỹ thuật & Tế bào gốc|Nội dung nào sau đây KHÔNG đúng với kỹ thuật PCR?|Sử dụng DNA dò để bắt đầu tổng hợp nên phân tử DNA mới|Sau n chu kỳ từ 1 phân tử DNA ban đầu sẽ có 2^n phân tử DNA|Từ 1 lượng DNA rất ít, sau PCR sẽ thu được lượng lớn DNA|Là kỹ thuật nhân đoạn DNA in vitro nhờ enzyme Taq polymerase
+87|CĐ3: Kỹ thuật & Tế bào gốc|Đặc điểm của phương pháp giải trình tự enzym học Sanger là:|Dideoxyribonucleotid mất nhóm -OH ở carbon số 3 làm ngừng kéo dài chuỗi|Deoxyribonucleotid gắn vào DNA khởi động để kích hoạt quá trình nhân đôi|Bắt buộc phải có sự tham gia của các enzym giới hạn cắt đặc hiệu trình tự|Dideoxyribonucleotid phải được đánh dấu phóng xạ bằng P31 để đọc kết quả
+88|CĐ3: Kỹ thuật & Tế bào gốc|Các đặc điểm sau đây là đặc trưng cho enzym giới hạn (restriction enzyme), TRỪ:|Mỗi loại enzym giới hạn cắt DNA ở vị trí bất kỳ|Đoạn cắt có trình tự các nucleotid đối xứng đọc theo chiều 5' - 3'|Sau khi bị cắt, DNA thường tạo ra đầu dính ở các sợi đơn|Trong vi khuẩn, chức năng của enzym giới hạn là phân giải DNA virus
+89|CĐ3: Kỹ thuật & Tế bào gốc|Vai trò của DNA dò (probe) và phương pháp tạo DNA dò trong sinh học phân tử là gì?|Chuỗi nucleotid sợi đơn đánh dấu để lai đặc hiệu, tạo bằng tổng hợp hóa học hoặc cDNA|Chuỗi nucleotid sợi kép không đánh dấu dùng làm khuôn nhân bản toàn bộ hệ gen|Enzym xúc tác cắt đứt liên kết phosphodiester tại các vị trí nhận biết đối xứng|Đoạn mồi ARN ngắn cung cấp đầu 3'-OH tự do cho enzym Taq polymerase hoạt động
+90|CĐ3: Kỹ thuật & Tế bào gốc|Trình tự đúng của kỹ thuật Southern blotting (1: Cắt DNA và điện di; 2: Thấm truyền lên màng; 3: Biến tính kiềm trên gel; 4: Lai với DNA dò và hiện hình) là:|1 - 3 - 2 - 4|1 - 2 - 3 - 4|3 - 1 - 2 - 4|1 - 3 - 4 - 2
+91|CĐ3: Kỹ thuật & Tế bào gốc|Dựa vào mức độ và khả năng biệt hóa, tế bào gốc được chia thành mấy loại?|5 loại|4 loại|3 loại|2 loại
+92|CĐ3: Kỹ thuật & Tế bào gốc|Tế bào gốc toàn năng có ở đâu?|Ở hợp tử và các phôi bào giai đoạn phân chia sớm đến 8 phôi bào|Ở khối tế bào bên trong của phôi nang giai đoạn 5 đến 7 ngày|Ở tủy xương người trưởng thành và máu dây rốn sau khi sinh|Ở lớp đáy biểu bì da và niêm mạc ống tiêu hóa người trưởng thành
+93|CĐ3: Kỹ thuật & Tế bào gốc|Mục đích của việc phân lập dòng tế bào gốc ung thư là gì?|Tạo vaccine đặc hiệu, ức chế sự phát triển ung thư|Tạo ra tế bào lành tính để thế chỗ tế bào ung thư|Tạo tế bào gốc cảm ứng phục vụ ghép mô tự thân|Tìm tế bào lành để nuôi cấy thay thế khối u ác tính
+94|CĐ4: Bệnh học NST|Bộ NST của người bình thường gồm bao nhiêu NST và được phân loại hình thái dựa vào chỉ số tâm thành mấy nhóm?|2n = 46 NST, phân loại thành 3 dạng: tâm giữa, tâm lệch và tâm đầu|2n = 46 NST, phân loại thành 2 dạng: tâm giữa và tâm mút|2n = 44 NST, phân loại thành 3 dạng: tâm giữa, tâm lệch và tâm đầu|2n = 48 NST, phân loại thành 4 dạng: tâm giữa, tâm lệch, tâm đầu, tâm mút
+95|CĐ4: Bệnh học NST|Đặc điểm hình thái của các nhiễm sắc thể thuộc nhóm D ở người là gì?|Gồm các cặp 13, 14, 15 kích thước trung bình, tâm đầu và có vệ tinh ở nhánh ngắn|Gồm các cặp 1, 2, 3 kích thước lớn nhất, chủ yếu tâm giữa và không có vệ tinh|Gồm các cặp 16, 17, 18 kích thước nhỏ, tâm lệch và không mang vệ tinh nhánh ngắn|Gồm các cặp 21, 22 kích thước nhỏ nhất, tâm giữa và không có vệ tinh ở nhánh ngắn
+96|CĐ4: Bệnh học NST|Rối loạn cấu trúc kiểu NST và kiểu chromatid xảy ra ở pha nào của chu kỳ tế bào?|Tổn thương kiểu NST xảy ra ở pha G1; tổn thương kiểu chromatid xảy ra ở pha S hoặc G2|Tổn thương kiểu NST xảy ra ở pha G2; tổn thương kiểu chromatid xảy ra ở pha G1|Cả hai kiểu tổn thương NST và chromatid đều chỉ xảy ra ở kỳ giữa của nguyên phân|Tổn thương kiểu NST xảy ra ở pha S; tổn thương kiểu chromatid xảy ra ở pha G1
+97|CĐ4: Bệnh học NST|Đặc điểm di truyền tế bào và kiểu hình của người mang chuyển đoạn hòa hợp tâm Robertson cân bằng là gì?|Có 45 NST, kiểu hình bình thường nhưng nguy cơ cao sinh con mắc dị tật NST|Có 47 NST, kiểu hình bình thường và hoàn toàn không ảnh hưởng đến thế hệ sau|Có 45 NST, biểu hiện lâm sàng chậm phát triển trí tuệ nặng và dị tật tim bẩm sinh|Có 46 NST, mất hoàn toàn hai nhánh dài của NST nhóm D và G nên vô sinh tuyệt đối
+98|CĐ4: Bệnh học NST|Bố hoặc mẹ mang NST chuyển đoạn cân bằng giữa NST 21 và NST 14 thì tỉ lệ sinh con theo lý thuyết là:|1/3 con bình thường, 1/3 con mắc Down chuyển đoạn, 1/3 mang chuyển đoạn cân bằng|1/2 con bình thường, 1/2 con mắc hội chứng Down do chuyển đoạn hòa hợp tâm|1/2 con mắc hội chứng Down chuyển đoạn, 1/2 mang chuyển đoạn cân bằng giống bố mẹ|2/3 con mắc hội chứng Down chuyển đoạn, 1/3 con có bộ NST hoàn toàn bình thường
+99|CĐ4: Bệnh học NST|Các bệnh gây ra do rối loạn NST thường là các bệnh sau, NGOẠI TRỪ:|Hội chứng Noonan|Hội chứng Patau|Hội chứng Edwards|Hội chứng tiếng mèo kêu
+100|CĐ4: Bệnh học NST|Đặc điểm chung của các bệnh rối loạn số lượng NST thường gặp là:|Trẻ thường kèm theo dị tật bẩm sinh ở tim|Tất cả đều tăng tần số theo tuổi của người bố|Nếp vân da thường tăng vân mô út và có 2 nếp ngang|Kiểu hình của trẻ hoàn toàn bình thường đến tuổi dậy thì
+101|CĐ4: Bệnh học NST|Biểu hiện lâm sàng nào sau đây KHÔNG phải là biểu hiện của hội chứng Down?|Ngón cái quặp vào lòng bàn tay, bàn tay nắm lại, ngón trỏ trùm lên ngón nhẫn|Khe mắt xếch, hai mắt xa nhau và có nếp quạt ở góc trong mắt|Đầu nhỏ, ngắn, khuôn mặt tròn dẹt, gốc mũi tẹt và tai ở vị trí thấp|Lưỡi to dày, bề mặt hay có các rãnh nứt nẻ và thường thè ra ngoài
+102|CĐ4: Bệnh học NST|Hội chứng Edwards (Trisomy 18) có đặc điểm nào sau đây đúng?|Bàn chân khoèo hoặc bàn chân vẹo hình đáy thuyền|Là thể ba nhiễm sắc thể số 8 trong bộ NST người|Ngón cái quặp vào lòng bàn tay, ngón trỏ trùm ngón út|Khe mắt xếch, nếp quạt rõ và nếp ngang đơn độc lòng bàn tay
+103|CĐ4: Bệnh học NST|Bệnh nào sau đây KHÔNG phụ thuộc vào tuổi mẹ cao?|Hội chứng tiếng mèo kêu|Hội chứng Down|Hội chứng Edwards|Hội chứng Patau
+104|CĐ4: Bệnh học NST|Tuổi nào của người mẹ liên quan rõ rệt đến nguy cơ sinh con mắc hội chứng Down?|Từ 35 tuổi trở lên|Từ 55 tuổi trở lên|Từ 20 tuổi trở xuống|Từ 45 tuổi trở lên
+105|CĐ4: Bệnh học NST|Chức năng của NST X KHÔNG phải là:|Chi phối sự biệt hóa tinh hoàn|Kìm hãm sự hình thành tinh hoàn|Chi phối hình thành chức năng buồng trứng|Ức chế gen biệt hóa tinh hoàn qua TDF
+106|CĐ4: Bệnh học NST|Giới và giới tính của cá thể người được xác định qua mấy giai đoạn?|5 giai đoạn|4 giai đoạn|3 giai đoạn|7 giai đoạn
+107|CĐ4: Bệnh học NST|Ứng dụng của xét nghiệm vật thể Barr trong lâm sàng là:|Chẩn đoán giới tính thai nhi và chẩn đoán hội chứng Turner, Klinefelter|Chỉ dùng để chẩn đoán trước sinh các bệnh gen lặn trên NST thường|Chỉ dùng để xác định đột biến mất đoạn nhỏ trên nhiễm sắc thể Y|Chỉ dùng để phát hiện các chuyển đoạn cân bằng giữa các NST thường
+108|CĐ4: Bệnh học NST|Đặc điểm hình thái giúp bác sĩ lâm sàng gợi ý chẩn đoán trẻ mắc hội chứng Turner ở giai đoạn sơ sinh là:|Thừa da gáy, phù bạch huyết ở mu tay và mu bàn chân|Bàn chân vẹo hình đáy thuyền, dính ngón tay hoặc ngón chân|Khe mắt xếch, có nếp quạt, sứt môi và hở hàm ếch toàn bộ|Đầu ngắn, mũi tẹt, lưỡi dày nứt nẻ và hai tai ở vị trí thấp
+109|CĐ4: Bệnh học NST|Đặc điểm karyotype của trẻ mắc hội chứng Turner là:|Bao gồm cả thể đơn nhiễm 45,X, thể khảm, mất đoạn X và NST X đều|Chỉ gặp duy nhất một công thức nhiễm sắc thể là 45,X thuần nhất|Luôn có thêm một nhiễm sắc thể X tạo thành công thức 47,XXX|Luôn mang chuyển đoạn hòa hợp tâm giữa NST X và NST nhóm D
+110|CĐ4: Bệnh học NST|Chẩn đoán xác định người mắc hội chứng Turner hoặc Klinefelter dựa vào phương pháp nào?|Xét nghiệm di truyền tế bào lập karyotype|Khám đặc điểm hình thái cơ thể bên ngoài|Xét nghiệm định lượng nội tiết tố sinh dục|Siêu âm đánh giá cơ quan sinh dục trong
+111|CĐ4: Bệnh học NST|Lưỡng giới thật có các dạng lâm sàng nào sau đây?|Lưỡng giới xen kẽ, lưỡng giới một bên và lưỡng giới hai bên|Kháng androgen hoàn toàn và kháng androgen không hoàn toàn|Lưỡng giới do tăng sản thượng thận và không do thượng thận|Lưỡng giới giả nam có tinh hoàn ẩn và lưỡng giới giả nữ
+112|CĐ4: Bệnh học NST|Đặc điểm của hội chứng tinh hoàn nữ tính hóa là gì?|Karyotype 46,XY, có tinh hoàn ẩn nhưng cơ quan sinh dục ngoài kiểu hình nữ|Karyotype 46,XX, có buồng trứng bình thường nhưng cơ quan sinh dục ngoài nam hóa|Karyotype 45,X, không có tuyến sinh dục phát triển và vô kinh nguyên phát|Karyotype 47,XXY, có tinh hoàn teo nhỏ và tuyến vú phát triển ở tuổi dậy thì
+113|CĐ4: Bệnh học NST|Hội chứng Martin-Bell (hội chứng NST X dễ gãy) là do đột biến ở vị trí nào?|NST Xq27.3|NST Xp27.3|NST Yq27.1|NST 15q11.2
+114|CĐ5: Đơn gen & Chuyển hóa|Đột biến xảy ra ở vùng mã hóa gen cấu trúc, loại nào sau đây dẫn đến thay thế 1 acid amin trong chuỗi polypeptid?|Thay thế 1 nucleotid này bằng 1 nucleotid khác|Mất 1 đến 2 nucleotid ở bộ ba mã thứ 4 trong gen|Thay đổi hoặc đảo ngược trật tự các exon trong gen|Thêm 1 nucleotid vào vị trí bộ ba mã thứ 2 của gen
+115|CĐ5: Đơn gen & Chuyển hóa|Đặc điểm của người mang gen bệnh hemoglobin S ở trạng thái dị hợp tử (HbAS) là:|Tăng khả năng chống ký sinh trùng sốt rét và không có biểu hiện lâm sàng|Thiếu máu tan huyết mức độ nhẹ kèm theo lách to từ thời thơ ấu|Hồng cầu nhỏ nhược sắc nhưng số lượng hồng cầu tăng cao bù trừ|Thiếu máu tan huyết mức độ vừa và thường xuyên có cơn tắc mạch
+116|CĐ5: Đơn gen & Chuyển hóa|Bệnh HbC là bệnh di truyền theo cơ chế nào?|Lặn trên NST thường|Trội không hoàn toàn trên NST thường|Trội hoàn toàn trên NST thường|Lặn liên kết với NST X
+117|CĐ5: Đơn gen & Chuyển hóa|Trong bệnh HbE, triệu chứng lâm sàng của người có kiểu gen dị hợp tử AE là:|Không có biểu hiện thiếu máu|Thiếu máu mức độ rất nặng|Thiếu máu mức độ nặng|Thiếu máu mức độ nhẹ
+118|CĐ5: Đơn gen & Chuyển hóa|Xét nghiệm dùng để sàng lọc phát hiện bệnh HbE là:|Hình thể hồng cầu, MCV, MHC và đo sức bền hồng cầu|Chỉ đánh giá hình thể hồng cầu và chỉ số MCV, MHC|Chỉ đo sức bền hồng cầu trong dung dịch NaCl 0,35%|Điện di huyết sắc tố kết hợp giải trình tự gen globin
+119|CĐ5: Đơn gen & Chuyển hóa|Bệnh alpha-thalassemia KHÔNG có đặc điểm nào sau đây?|Thiếu máu nhẹ khi 2 alen alpha-globin không hoạt động|Thiếu máu vừa và nặng khi 3 alen alpha-globin mất hoạt tính|Chết bào thai do phù thai nếu cả 4 alen alpha-globin mất hoạt tính|Di truyền theo quy luật gen lặn nằm trên nhiễm sắc thể thường
+120|CĐ5: Đơn gen & Chuyển hóa|Biện pháp phòng bệnh thalassemia hiệu quả gồm:|Bao gồm sàng lọc dị hợp tử, khám trước hôn nhân và chẩn đoán trước sinh|Chỉ cần phát hiện người mang gen dị hợp tử để tư vấn di truyền|Chỉ cần khám sàng lọc tiền hôn nhân cho các cặp đôi có tiền sử bệnh|Chỉ thực hiện chẩn đoán trước sinh cho thai phụ trên 35 tuổi
+121|CĐ5: Đơn gen & Chuyển hóa|Beta-thalassemia dạng beta-0 (β0) có đặc điểm là:|Không tổng hợp được chuỗi beta|Giảm tổng hợp một phần chuỗi beta|Giảm hoặc không tổng hợp chuỗi alpha|Tổng hợp chuỗi beta hoàn toàn bình thường
+122|CĐ5: Đơn gen & Chuyển hóa|Biểu hiện lâm sàng của bệnh beta-thalassemia thể nặng là:|Thiếu máu nặng ngay năm đầu, biến dạng xương mặt sọ, gan lách to|Người bệnh chỉ có biểu hiện thiếu máu nhẹ và phát triển bình thường|Huyết sắc tố chủ yếu là HbA1 trưởng thành và không cần truyền máu|Màng xương dày đặc, chắc khỏe và không có biến dạng khung xương
+123|CĐ5: Đơn gen & Chuyển hóa|Cơ chế gây bệnh Hemophilia A và Hemophilia B là gì?|Thiếu hụt yếu tố VIII (Hemophilia A) và yếu tố IX (Hemophilia B), di truyền lặn NST X|Thiếu hụt yếu tố IX (Hemophilia A) và yếu tố VIII (Hemophilia B), di truyền lặn NST X|Thiếu hụt yếu tố VIII và yếu tố IX, di truyền theo quy luật gen lặn trên NST thường|Thiếu hụt yếu tố đông máu VII và X, di truyền theo quy luật gen trội trên NST X
+124|CĐ5: Đơn gen & Chuyển hóa|Bệnh rối loạn chuyển hóa bẩm sinh được định nghĩa là:|Rối loạn hoạt tính enzym có nguyên nhân từ trước khi sinh|Rối loạn số lượng enzym phát sinh sau giai đoạn dậy thì|Rối loạn nồng độ các chất điện giải ngoại bào sau sinh|Rối loạn cấu trúc màng bào quan xuất hiện ở tuổi trưởng thành
+125|CĐ5: Đơn gen & Chuyển hóa|Hậu quả KHÔNG đúng của rối loạn chuyển hóa do thiếu hụt enzym là:|Thừa sản phẩm chuyển hóa cuối cùng|Tạo sản phẩm độc theo con đường chuyển hóa phụ|Thiếu sản phẩm được tạo thành qua chuyển hóa|Ứ đọng cơ chất chuyển hóa ở khâu trước enzym
+126|CĐ5: Đơn gen & Chuyển hóa|Xét nghiệm sàng lọc sơ sinh và phương pháp điều trị chính bệnh Phenylceton niệu (PKU) là gì?|Sàng lọc bằng Test Guthrie máu gót chân và điều trị bằng chế độ ăn kiêng phenylalanin|Sàng lọc bằng điện di huyết sắc tố và điều trị bằng truyền khối hồng cầu định kỳ|Sàng lọc bằng định lượng hormon tuyến giáp và điều trị bằng bổ sung tyrosin liều cao|Sàng lọc bằng nghiệm pháp dung nạp đường và điều trị bằng tiêm insulin suốt đời
+127|CĐ5: Đơn gen & Chuyển hóa|Bệnh galactose huyết bẩm sinh là do thiếu hụt enzym nào?|Galactose-1-phosphate uridyltransferase|Phenylalanin hydroxylase|Glucose-6-phosphate dehydrogenase|Tyrosinase xúc tác tổng hợp melanin
+128|CĐ5: Đơn gen & Chuyển hóa|Các rối loạn di truyền kiểu Mendel bao gồm:|Bao gồm di truyền trội NST thường, lặn NST thường và liên kết giới tính|Chỉ gồm các bệnh di truyền đơn gen trội nằm trên nhiễm sắc thể thường|Chỉ gồm các bệnh di truyền đơn gen lặn nằm trên nhiễm sắc thể thường|Chỉ gồm các bệnh di truyền liên kết với nhiễm sắc thể giới tính X và Y
+129|CĐ5: Đơn gen & Chuyển hóa|Trong di truyền alen trội hoàn toàn trên NST thường, đặc điểm biểu hiện bệnh là:|Muộn, tính biến thiên lớn, di truyền trực tiếp và liên tục qua các thế hệ|Muộn, biểu hiện tương đối thống nhất và thường ngắt quãng qua các thế hệ|Sớm, tính biến thiên lớn và chủ yếu biểu hiện ở thế hệ con cháu đồng hợp|Sớm, biểu hiện tương đối thống nhất và di truyền chéo giữa hai giới tính
+130|CĐ5: Đơn gen & Chuyển hóa|Trong di truyền alen trội liên kết NST X không có alen tương ứng trên NST Y, khi bố bị bệnh và mẹ bình thường thì tỉ lệ sinh con mắc bệnh là:|100% con gái bị bệnh, 0% con trai bị bệnh|50% con gái bị bệnh, 50% con trai bị bệnh|0% con gái bị bệnh, 100% con trai bị bệnh|100% con gái và 100% con trai đều bị bệnh
+131|CĐ5: Đơn gen & Chuyển hóa|Di truyền liên kết NST Y không có alen tương ứng trên X là kiểu di truyền gì?|Di truyền thẳng|Di truyền nghiêng|Di truyền chéo|Di truyền ngang
+132|CĐ5: Đơn gen & Chuyển hóa|Tính trạng bị hạn chế bởi giới là:|Tính trạng xuất hiện hoặc chỉ ở giới nam, hoặc chỉ ở giới nữ|Tính trạng chỉ xuất hiện duy nhất ở giới nam trong mọi loài|Tính trạng chỉ xuất hiện duy nhất ở giới nữ trong mọi loài|Tính trạng xuất hiện đồng đều ở cả hai giới nhưng khác mức độ
+133|CĐ5: Đơn gen & Chuyển hóa|Khái niệm độ thấm hoàn toàn của gen là gì?|100% các cá thể mang kiểu gen bệnh đều biểu hiện triệu chứng ra kiểu hình|Các cá thể mang cùng kiểu gen bệnh biểu hiện mức độ nặng nhẹ khác nhau|Chỉ có 50% số cá thể mang kiểu gen bệnh biểu hiện triệu chứng lâm sàng|Gen bệnh chỉ biểu hiện ra kiểu hình khi tồn tại ở trạng thái đồng hợp lặn
+134|CĐ6: Nhóm máu & Đa nhân tố|Trong sự chi phối di truyền hệ nhóm máu ABO, các alen IA, IB, i nằm trên NST nào?|NST 9|NST 19|NST 1|NST 6
+135|CĐ6: Nhóm máu & Đa nhân tố|Chi phối di truyền hệ nhóm máu ABO (ABH) gồm:|Nhiều gen ở các locus khác nhau, trong đó có các gen liên kết với nhau|Chỉ gồm 3 alen nằm tại duy nhất 1 locus trên nhiễm sắc thể thường|Gồm 3 gen nằm ở 3 locus khác nhau trên các nhiễm sắc thể độc lập|Gồm 3 gen ở 3 locus khác nhau và phân ly hoàn toàn độc lập với nhau
+136|CĐ6: Nhóm máu & Đa nhân tố|Những người có kiểu gen IAIB và mang alen H sẽ có đặc điểm kháng nguyên gì?|Tạo ra cả kháng nguyên A và kháng nguyên B trên bề mặt hồng cầu|Chỉ tạo ra duy nhất kháng nguyên A trên bề mặt màng hồng cầu|Chỉ tạo ra duy nhất kháng nguyên B trên bề mặt màng hồng cầu|Không tạo ra được cả kháng nguyên A lẫn kháng nguyên B trên hồng cầu
+137|CĐ6: Nhóm máu & Đa nhân tố|Tính chất kháng nguyên của hồng cầu người nhóm máu O Bombay (kiểu gen hh) là:|Không có kháng nguyên A, không có kháng nguyên B và không có kháng nguyên H|Có đồng thời cả kháng nguyên A và kháng nguyên B trên bề mặt hồng cầu|Không có kháng nguyên A và B nhưng có đầy đủ kháng nguyên H trên hồng cầu|Không có kháng nguyên A và B nhưng có kháng nguyên H hòa tan trong huyết thanh
+138|CĐ6: Nhóm máu & Đa nhân tố|Bố mẹ đều có nhóm máu O thông thường (kiểu gen ii) thì con sinh ra có thể có nhóm máu nào?|Chỉ nhóm máu O|Có thể nhóm máu A hoặc B|Không thể có nhóm máu O|Có thể nhóm máu AB
+139|CĐ6: Nhóm máu & Đa nhân tố|Bất đồng nhóm máu mẹ - con theo hệ Rh xảy ra khi nào?|Mẹ Rh (-), con Rh (+)|Mẹ Rh (-), con Rh (-)|Mẹ Rh (+), con Rh (-)|Mẹ Rh (+), con Rh (+)
+140|CĐ6: Nhóm máu & Đa nhân tố|Phụ nữ Rh (-) lấy chồng Rh (+) sinh con có yếu tố Rh và tai biến bất đồng nhóm máu như thế nào?|Sinh con có thể Rh (+) hoặc Rh (-); tai biến xảy ra liên tiếp hoặc ngắt quãng|Chỉ sinh con Rh (-) và hoàn toàn không xảy ra tai biến bất đồng nhóm máu|Chỉ sinh con Rh (+) và tai biến chỉ xảy ra duy nhất ở lần mang thai đầu|Không thể sinh con Rh (+) do hiện tượng đào thải phôi sớm ở tử cung
+141|CĐ6: Nhóm máu & Đa nhân tố|Cơ chế di truyền yếu tố Rh và hệ thống kháng nguyên bạch cầu người (HLA) thuộc loại nào?|Di truyền đa gen - đa alen|Di truyền đa gen đơn alen|Di truyền đơn gen - 2 alen|Di truyền đơn gen - đa alen
+142|CĐ6: Nhóm máu & Đa nhân tố|Vị trí các gen quy định hệ HLA trên nhánh ngắn NST số 6 theo thứ tự từ phần tâm NST đi ra là:|D, B, C, A|D, A, C, B|A, B, C, D|D, C, B, A
+143|CĐ6: Nhóm máu & Đa nhân tố|Bệnh nào sau đây có liên kết chặt chẽ với hệ HLA?|Bệnh tăng sản thượng thận bẩm sinh do thiếu hụt enzym 21-hydroxylase|Bệnh ưa chảy máu Hemophilia A do thiếu hụt yếu tố đông máu VIII|Hội chứng tinh hoàn nữ tính hóa do đột biến gen thụ thể androgen|Bệnh loạn dưỡng cơ Duchenne do đột biến gen dystrophin trên NST X
+144|CĐ6: Nhóm máu & Đa nhân tố|Tính trạng, bệnh tật di truyền đa nhân tố chiếm tỉ lệ bao nhiêu trong tổng số các bệnh di truyền ở người?|Chiếm khoảng 25%|Chiếm khoảng 7%|Chiếm khoảng 8%|Chiếm khoảng 10%
+145|CĐ6: Nhóm máu & Đa nhân tố|Di truyền đa gen là kiểu di truyền do:|Nhiều gen không alen với nhau cùng chi phối một tính trạng|Nhiều gen cùng một locus chi phối nhiều tính trạng khác nhau|Một gen duy nhất có nhiều alen cùng chi phối một tính trạng|Hai gen liên kết hoàn toàn trên cùng một nhiễm sắc thể giới tính
+146|CĐ6: Nhóm máu & Đa nhân tố|Ngưỡng bệnh trong di truyền đa nhân tố được định nghĩa là:|Ranh giới chuyển từ trạng thái bình thường sang bệnh lý khi vượt giới hạn|Mức độ tác động tối thiểu của yếu tố môi trường đủ để gây ra bệnh|Ranh giới phân biệt giữa thể bệnh lâm sàng mức độ nặng và mức độ nhẹ|Ranh giới phân biệt bệnh hoàn toàn do môi trường hay hoàn toàn do gen
+147|CĐ6: Nhóm máu & Đa nhân tố|Nhóm bệnh tật nào sau đây thuộc quy luật di truyền đa nhân tố?|Sứt môi - nứt vòm miệng, nứt đốt sống, hẹp phì đại môn vị, đái tháo đường typ 2|Hội chứng Down, hội chứng Edwards, hội chứng Patau và hội chứng Turner|Bệnh bạch tạng, phenylceton niệu, galactose huyết và ưa chảy máu Hemophilia|Bệnh hồng cầu hình liềm HbS, bệnh alpha-thalassemia và beta-thalassemia
+148|CĐ6: Nhóm máu & Đa nhân tố|Tật hẹp môn vị có ngưỡng bệnh ở nữ cao hơn ở nam. Nếu ông hoặc bà bị bệnh thì khả năng tái mắc ở các cháu sẽ như thế nào?|Gặp nhiều ở cháu trai|Gặp nhiều ở cháu gái|Gặp ở cháu trai và cháu gái bằng nhau|Không truyền được bệnh cho các cháu
+149|CĐ7: Ung thư, Quần thể & Tư vấn|Các thành phần tham gia kiểm soát sự phân chia, sinh trưởng và biệt hóa của tế bào gồm:|Bao gồm yếu tố tăng trưởng, receptor màng, yếu tố phiên mã và cyclin-CDK|Chỉ gồm các yếu tố tăng trưởng hòa tan và các thụ thể tiếp nhận ở màng nhân|Chỉ gồm các yếu tố phiên mã đặc hiệu nằm cố định trên vùng khởi động của gen|Chỉ gồm phức hợp cyclin và các kinase phụ thuộc cyclin ở pha nguyên phân
+150|CĐ7: Ung thư, Quần thể & Tư vấn|Tế bào ung thư có những đặc điểm đặc trưng nào?|Mất tính ức chế tiếp xúc, xâm lấn di căn, chuyển ghép được và di truyền đột biến|Chỉ mất tính ức chế tiếp xúc tại chỗ mà không có khả năng xâm lấn và di căn|Có khả năng chuyển ghép vào động vật nhưng không di truyền đột biến cho tế bào con|Tăng cường tính ức chế tiếp xúc và dừng phân chia khi mật độ tế bào tăng cao
+151|CĐ7: Ung thư, Quần thể & Tư vấn|Nguyên nhân chính phát sinh ung thư là do:|Tác động của hóa chất gây đột biến, virus sinh ung thư và tia phóng xạ, tử ngoại|Chỉ do tác động độc lập của các hóa chất gây đột biến trong môi trường sống|Chỉ do sự xâm nhập và tích hợp vật chất di truyền của các virus sinh ung thư|Chỉ do tác động trực tiếp của tia phóng xạ và tia tử ngoại lên tế bào sinh dưỡng
+152|CĐ7: Ung thư, Quần thể & Tư vấn|Về mặt cơ chế di truyền, ung thư phát sinh do:|Đột biến tiền gen sinh ung thư, tạo gen lai NST và mất chức năng gen ức chế khối u|Chỉ do đột biến hoạt hóa các tiền gen sinh ung thư thành gen sinh ung thư|Chỉ do các đột biến cấu trúc nhiễm sắc thể tạo nên các gen lai bất thường|Chỉ do đột biến làm mất chức năng của các gen ức chế khối u và sửa chữa ADN
+153|CĐ7: Ung thư, Quần thể & Tư vấn|Những đột biến gen nào sau đây có thể gây ung thư?|Bao gồm đột biến gen p53, gen APC và gen Rb-1|Chỉ xảy ra khi đột biến mất chức năng gen p53|Chỉ xảy ra khi đột biến mất chức năng gen APC|Chỉ xảy ra khi đột biến mất chức năng gen Rb-1
+154|CĐ7: Ung thư, Quần thể & Tư vấn|Tần số người mắc bệnh bạch tạng trong quần thể cân bằng Hardy-Weinberg là 1/20.000. Tần số alen lặn a trong quần thể là bao nhiêu?|căn(1/20000)|1 - căn(1/20000)|1 - 1/20000|1/20000
+155|CĐ7: Ung thư, Quần thể & Tư vấn|Phương pháp nghiên cứu gia hệ (lập phả hệ) dùng để làm gì?|Phân tích bệnh tật hoặc tính trạng xem có di truyền không và theo quy luật nào|Chỉ dùng để phân tích bệnh tật xem có yếu tố di truyền trong gia đình không|Chỉ dùng để phân tích các tính trạng hình thái bình thường có di truyền không|Chỉ dùng để xác định bệnh tật di truyền theo quy luật nào sau khi đã biết gen
+156|CĐ7: Ung thư, Quần thể & Tư vấn|Nội dung nào sau đây KHÔNG đúng khi lập bản đồ phả hệ?|Phía bên phải mỗi thế hệ ghi các số La Mã để chỉ thứ tự thế hệ|Con cái trong gia đình được ghi lần lượt từ trái sang phải từ con lớn nhất|Đương sự là đối tượng được đánh dấu mũi tên chỉ vào phía dưới ký hiệu|Bên dưới phía bên phải từng thành viên ghi số Ả-rập chỉ thứ tự trong thế hệ
+157|CĐ7: Ung thư, Quần thể & Tư vấn|Đặc điểm nào sau đây KHÔNG đúng trong nghiên cứu về trẻ sinh đôi?|Hai đứa trẻ sinh đôi 2 hợp tử luôn khác giới|Hai đứa trẻ sinh đôi 1 hợp tử luôn cùng giới|Hai đứa trẻ sinh đôi 2 hợp tử có cùng điều kiện môi trường phôi thai|Hai đứa trẻ sinh đôi 1 hợp tử hoàn toàn giống nhau về vật chất di truyền
+158|CĐ7: Ung thư, Quần thể & Tư vấn|Đặc điểm của hoa vân đầu ngón tay và nếp vân da bàn tay bình thường là gì?|Vân quăn 2 chạc ba, vân móc 1 chạc ba, vân cung 0 chạc ba; bàn tay có 5 chạc ba|Vân quăn 1 chạc ba, vân móc 2 chạc ba, vân cung 0 chạc ba; bàn tay có 4 chạc ba|Vân quăn 2 chạc ba, vân móc 0 chạc ba, vân cung 1 chạc ba; bàn tay có 3 chạc ba|Vân quăn 0 chạc ba, vân móc 1 chạc ba, vân cung 2 chạc ba; bàn tay có 6 chạc ba
+159|CĐ7: Ung thư, Quần thể & Tư vấn|Các giai đoạn phát sinh bất thường bẩm sinh theo trình tự phát triển cá thể gồm:|Giai đoạn tạo giao tử → Giai đoạn hợp tử → Giai đoạn phôi → Giai đoạn thai|Giai đoạn hợp tử → Giai đoạn tạo giao tử → Giai đoạn phôi → Giai đoạn thai|Giai đoạn tạo giao tử → Giai đoạn phôi → Giai đoạn hợp tử → Giai đoạn thai|Giai đoạn hợp tử → Giai đoạn phôi → Giai đoạn tạo giao tử → Giai đoạn thai
+160|CĐ7: Ung thư, Quần thể & Tư vấn|Thời gian thực hiện xét nghiệm Triple test và sinh thiết tua rau trong chẩn đoán trước sinh là khi nào?|Triple test và chọc ối ở tuần thai 15–18; sinh thiết tua rau ở tuần thai 8–10|Triple test và chọc ối ở tuần thai 8–10; sinh thiết tua rau ở tuần thai 15–18|Triple test ở tuần thai 11–13; chọc dò dịch ối và sinh thiết tua rau ở tuần 22|Sinh thiết tua rau ở tuần thai 20–24; Triple test và chọc dò dịch ối ở tuần 32
+161|CĐ7: Ung thư, Quần thể & Tư vấn|Đối tượng cần xét nghiệm SÀNG LỌC trước sinh phát hiện hội chứng Down, hội chứng Edwards và dị tật ống thần kinh là:|Tất cả các thai phụ|Chỉ các thai phụ từ 35 tuổi trở lên|Chỉ các thai phụ đã từng sinh con dị tật|Chỉ các thai phụ tiếp xúc hóa chất độc hại
+162|CĐ7: Ung thư, Quần thể & Tư vấn|Trong các xét nghiệm chẩn đoán trước sinh hiện nay, loại tế bào nào được sử dụng?|Bao gồm tế bào tủy xương, tế bào máu mẹ và tế bào dịch ối, tua rau|Chỉ sử dụng duy nhất tế bào tách chiết từ dịch ối của thai nhi|Chỉ sử dụng duy nhất tế bào tua rau sinh thiết ở quý đầu thai kỳ|Chỉ sử dụng duy nhất tế bào bạch cầu trong máu ngoại vi người mẹ
+163|CĐ7: Ung thư, Quần thể & Tư vấn|Đối tượng cần tư vấn di truyền gồm:|Bao gồm người mang gen bệnh, có tiền sử dòng họ, tiếp xúc độc hại và cao tuổi|Chỉ dành cho những cặp vợ chồng đã sinh ít nhất một người con bị dị tật|Chỉ dành cho các cặp đôi có quan hệ kết hôn cận huyết trong vòng ba đời|Chỉ dành cho phụ nữ mang thai từ 35 tuổi trở lên hoặc nam giới trên 55 tuổi
+164|CĐ7: Ung thư, Quần thể & Tư vấn|Trong quy trình tư vấn di truyền gồm 6 bước, ai là người đưa ra quyết định cuối cùng về kế hoạch sinh sản hoặc can thiệp?|Bệnh nhân và gia đình|Bác sĩ chuyên khoa di truyền|Hội đồng y khoa bệnh viện|Chuyên viên xét nghiệm phân tử</textarea>
+
+  <script>
+    (function () {
+      const LETTERS = ["A", "B", "C", "D"];
+      let rawQuestions = [];
+      let shuffledMap = {}; // id -> { options: [...], correctIndex: 0..3 }
+      let userAnswers = {}; // id -> selectedIndex
+      let starredIds = {};  // id -> boolean
+      let examSubmitted = false;
+
+      // Đọc và phân tích dữ liệu từ textarea#db
+      function parseDatabase() {
+        const rawText = document.getElementById("db").value.trim();
+        const lines = rawText.split(/\r?\n/);
+        rawQuestions = [];
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i].trim();
+          if (!line) continue;
+          const parts = line.split("|");
+          if (parts.length >= 7) {
+            rawQuestions.push({
+              id: parseInt(parts[0], 10),
+              topic: parts[1].trim(),
+              question: parts[2].trim(),
+              correctText: parts[3].trim(),
+              distractors: [parts[4].trim(), parts[5].trim(), parts[6].trim()]
+            });
+          }
+        }
+      }
+
+      // Thuật toán Fisher-Yates shuffle mảng
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = temp;
+        }
+        return copy;
+      }
+
+      // Xáo trộn đáp án cân bằng ~25% cho mỗi chữ cái A, B, C, D
+      function buildBalancedShuffle() {
+        const total = rawQuestions.length;
+        const targetSlots = [];
+        for (let i = 0; i < total; i++) {
+          targetSlots.push(i % 4);
+        }
+        const randomizedSlots = shuffleArray(targetSlots);
+
+        shuffledMap = {};
+        rawQuestions.forEach((item, idx) => {
+          const correctPos = randomizedSlots[idx];
+          const wrongPool = shuffleArray(item.distractors);
+          const options = new Array(4);
+          let wIdx = 0;
+          for (let pos = 0; pos < 4; pos++) {
+            if (pos === correctPos) {
+              options[pos] = item.correctText;
+            } else {
+              options[pos] = wrongPool[wIdx++];
+            }
+          }
+          shuffledMap[item.id] = {
+            options: options,
+            correctIndex: correctPos
+          };
+        });
+      }
+
+      // Hiển thị thông báo Toast
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.remove("show");
+        }, 2400);
+      }
+
+      // Cập nhật thanh thống kê trên Header
+      function updateStats() {
+        const total = rawQuestions.length;
+        const mode = document.getElementById("mode-select").value;
+        const answeredKeys = Object.keys(userAnswers);
+        const answeredCount = answeredKeys.length;
+
+        let correctCount = 0;
+        let wrongCount = 0;
+
+        answeredKeys.forEach((idStr) => {
+          const id = parseInt(idStr, 10);
+          const chosen = userAnswers[id];
+          const right = shuffledMap[id].correctIndex;
+          if (chosen === right) {
+            correctCount++;
+          } else {
+            wrongCount++;
+          }
+        });
+
+        // Đếm phân bố A, B, C, D
+        const dist = [0, 0, 0, 0];
+        rawQuestions.forEach((q) => {
+          dist[shuffledMap[q.id].correctIndex]++;
+        });
+
+        document.getElementById("stat-progress").textContent = "Đã làm: " + answeredCount + "/" + total;
+        document.getElementById("stat-dist").textContent =
+          "A:" + dist[0] + " | B:" + dist[1] + " | C:" + dist[2] + " | D:" + dist[3];
+
+        if (mode === "exam" && !examSubmitted) {
+          document.getElementById("stat-correct").textContent = "Đúng: --";
+          document.getElementById("stat-wrong").textContent = "Sai: --";
+          document.getElementById("exam-status-text").textContent =
+            "Chế độ thi thử: Đã chọn " + answeredCount + "/" + total + " câu";
+        } else {
+          document.getElementById("stat-correct").textContent = "Đúng: " + correctCount;
+          document.getElementById("stat-wrong").textContent = "Sai: " + wrongCount;
+          if (mode === "exam" && examSubmitted) {
+            const score10 = ((correctCount / total) * 10).toFixed(2);
+            document.getElementById("exam-status-text").textContent =
+              "Kết quả thi: " + correctCount + "/" + total + " câu đúng (" + score10 + " điểm)";
+          }
+        }
+      }
+
+      // Lọc danh sách câu hỏi theo bộ lọc hiện tại
+      function getFilteredQuestions() {
+        const topicVal = document.getElementById("filter-topic").value;
+        const statusVal = document.getElementById("filter-status").value;
+        const query = document.getElementById("search-input").value.trim().toLowerCase();
+        const mode = document.getElementById("mode-select").value;
+
+        return rawQuestions.filter((q) => {
+          if (topicVal !== "ALL" && q.topic !== topicVal) return false;
+
+          const hasAns = Object.prototype.hasOwnProperty.call(userAnswers, q.id);
+          const isCorrect = hasAns && userAnswers[q.id] === shuffledMap[q.id].correctIndex;
+
+          if (statusVal === "unanswered" && hasAns) return false;
+          if (statusVal === "wrong") {
+            if (mode === "exam" && !examSubmitted) return false;
+            if (!hasAns || isCorrect) return false;
+          }
+          if (statusVal === "starred" && !starredIds[q.id]) return false;
+
+          if (query) {
+            if (/^\d+$/.test(query)) {
+              if (String(q.id) !== query && !q.question.toLowerCase().includes(query)) {
+                return false;
+              }
+            } else {
+              const opts = shuffledMap[q.id].options.join(" ").toLowerCase();
+              if (
+                !q.question.toLowerCase().includes(query) &&
+                !opts.includes(query) &&
+                !String(q.id).includes(query)
+              ) {
+                return false;
+              }
+            }
+          }
+          return true;
+        });
+      }
+
+      // Render toàn bộ danh sách câu hỏi
+      function renderQuiz() {
+        const listEl = document.getElementById("quiz-list");
+        const filtered = getFilteredQuestions();
+        const mode = document.getElementById("mode-select").value;
+
+        document.getElementById("visible-count").textContent =
+          "Đang hiển thị " + filtered.length + " / " + rawQuestions.length + " câu hỏi";
+
+        if (filtered.length === 0) {
+          listEl.innerHTML =
+            '<div class="empty-state">Không tìm thấy câu hỏi nào phù hợp với bộ lọc hiện tại.</div>';
+          updateStats();
+          return;
+        }
+
+        const fragment = document.createDocumentFragment();
+
+        filtered.forEach((q) => {
+          const card = document.createElement("article");
+          card.className = "q-card";
+          card.id = "q-" + q.id;
+
+          // Header của thẻ câu hỏi
+          const header = document.createElement("div");
+          header.className = "q-header";
+
+          const meta = document.createElement("div");
+          meta.className = "q-meta";
+
+          const numSpan = document.createElement("span");
+          numSpan.className = "q-num";
+          numSpan.textContent = "Câu " + q.id;
+
+          const topicSpan = document.createElement("span");
+          topicSpan.className = "q-topic";
+          topicSpan.textContent = q.topic;
+
+          meta.appendChild(numSpan);
+          meta.appendChild(topicSpan);
+
+          const starBtn = document.createElement("button");
+          starBtn.type = "button";
+          starBtn.className = "star-btn" + (starredIds[q.id] ? " active" : "");
+          starBtn.textContent = starredIds[q.id] ? "★" : "☆";
+          starBtn.title = "Đánh dấu câu hỏi cần ôn lại";
+          starBtn.addEventListener("click", () => {
+            starredIds[q.id] = !starredIds[q.id];
+            renderQuiz();
+          });
+
+          header.appendChild(meta);
+          header.appendChild(starBtn);
+          card.appendChild(header);
+
+          // Nội dung câu hỏi
+          const qText = document.createElement("div");
+          qText.className = "q-text";
+          qText.textContent = q.question;
+          card.appendChild(qText);
+
+          // Danh sách 4 phương án A, B, C, D
+          const optsGrid = document.createElement("div");
+          optsGrid.className = "options-grid";
+
+          const sData = shuffledMap[q.id];
+          const hasAns = Object.prototype.hasOwnProperty.call(userAnswers, q.id);
+          const chosenIdx = userAnswers[q.id];
+          const showResult = (mode === "practice" && hasAns) || (mode === "exam" && examSubmitted);
+
+          sData.options.forEach((optText, idx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "opt-btn";
+
+            if (showResult) {
+              if (idx === sData.correctIndex) {
+                btn.classList.add("correct");
+              } else if (hasAns && idx === chosenIdx && chosenIdx !== sData.correctIndex) {
+                btn.classList.add("wrong");
+              }
+            } else if (hasAns && idx === chosenIdx) {
+              btn.classList.add("selected");
+            }
+
+            const letterSpan = document.createElement("span");
+            letterSpan.className = "opt-letter";
+            letterSpan.textContent = LETTERS[idx];
+
+            const textSpan = document.createElement("span");
+            textSpan.textContent = optText;
+
+            btn.appendChild(letterSpan);
+            btn.appendChild(textSpan);
+
+            btn.addEventListener("click", () => {
+              if (mode === "exam" && examSubmitted) return;
+              userAnswers[q.id] = idx;
+              renderQuiz();
+            });
+
+            optsGrid.appendChild(btn);
+          });
+
+          card.appendChild(optsGrid);
+          fragment.appendChild(card);
+        });
+
+        listEl.innerHTML = "";
+        listEl.appendChild(fragment);
+        updateStats();
+      }
+
+      // Sao chép toàn bộ đề thi (164 câu kèm đáp án chuẩn) để chia sẻ
+      function copyQuizToClipboard() {
+        const lines = ["NGÂN HÀNG TRẮC NGHIỆM SINH HỌC DI TRUYỀN HMU (164 CÂU)", ""];
+        rawQuestions.forEach((q) => {
+          const sData = shuffledMap[q.id];
+          lines.push("Câu " + q.id + " [" + q.topic + "]: " + q.question);
+          sData.options.forEach((opt, idx) => {
+            const mark = idx === sData.correctIndex ? " (Đáp án đúng)" : "";
+            lines.push("  " + LETTERS[idx] + ". " + opt + mark);
+          });
+          lines.push("");
+        });
+        const fullText = lines.join("\n");
+
+        const ta = document.createElement("textarea");
+        ta.value = fullText;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("Đã sao chép toàn bộ 164 câu hỏi vào bộ nhớ tạm!");
+        } catch (e) {
+          showToast("Không thể tự động sao chép, vui lòng thử lại.");
+        }
+        document.body.removeChild(ta);
+      }
+
+      // Gắn sự kiện điều khiển
+      function bindEvents() {
+        document.getElementById("filter-topic").addEventListener("change", renderQuiz);
+        document.getElementById("filter-status").addEventListener("change", renderQuiz);
+        document.getElementById("search-input").addEventListener("input", renderQuiz);
+
+        document.getElementById("mode-select").addEventListener("change", function () {
+          const mode = this.value;
+          const footer = document.getElementById("exam-footer");
+          if (mode === "exam") {
+            examSubmitted = false;
+            footer.classList.add("visible");
+            showToast("Đã chuyển sang chế độ Thi thử");
+          } else {
+            footer.classList.remove("visible");
+            showToast("Đã chuyển sang chế độ Luyện tập chấm ngay");
+          }
+          renderQuiz();
+        });
+
+        document.getElementById("btn-reshuffle").addEventListener("click", () => {
+          userAnswers = {};
+          examSubmitted = false;
+          buildBalancedShuffle();
+          renderQuiz();
+          showToast("Đã trộn lại ngẫu nhiên đáp án A, B, C, D!");
+        });
+
+        document.getElementById("btn-reset").addEventListener("click", () => {
+          userAnswers = {};
+          examSubmitted = false;
+          renderQuiz();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          showToast("Đã xóa lựa chọn để làm lại từ đầu");
+        });
+
+        document.getElementById("btn-submit-exam").addEventListener("click", () => {
+          examSubmitted = true;
+          renderQuiz();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          showToast("Đã nộp bài! Xem kết quả chi tiết trên từng câu.");
+        });
+
+        document.getElementById("btn-share").addEventListener("click", copyQuizToClipboard);
+      }
+
+      // Khởi chạy ứng dụng
+      parseDatabase();
+      buildBalancedShuffle();
+      bindEvents();
+      renderQuiz();
+    })();
+  </script>
+</body>
+</html>
